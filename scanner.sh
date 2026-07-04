@@ -1,3 +1,4 @@
+#!/bin/bash
 echo "--- ESCANEANDO A REDE LOCAL ---"
 
 for numero in {1..254}
