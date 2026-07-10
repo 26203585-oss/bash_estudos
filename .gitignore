@@ -1,0 +1,8 @@
+# Arquivos temporários do vim
+.*.swp
+.*.swo
+*~
+
+# Arquivos temporários do sistema/WSL
+.DS_Store
+Thumbs.db

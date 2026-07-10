@@ -1,0 +1,53 @@
+Sem variável, você digita:
+ping 1.1.1.1
+
+whois 1.1.1.1 (para ver de quem é esse IP)
+
+nmap -v 1.1.1.1 (para escanear as portas abertas dele)
+
+curl -I http://1.1.1.1 (para ver o cabeçalho do servidor web dele)
+
+
+Você define ALVO="2.2.2.2" uma única vez.
+Depois, você só usa as setas do teclado para resgatar os comandos do histórico e aperta Enter:
+
+ping $ALVO
+
+whois $ALVO
+
+nmap -v $ALVO
+
+curl -I http://$ALVO
+
+-----------------------------
+NOME_PASTA="seguranca_da_informacao"
+echo "Criando a pasta chamada: $NOME_PASTA"
+mkdir $NOME_PASTA
+
+------------------------------
+💡 E se você QUISESSE que ela ficasse salva para sempre?
+
+Como um Bacharel em TI, você precisa saber o truque para tornar uma variável permanente.
+echo 'export MAESTRO="Bacharel em TI"' >> $HOME/.zshrc
+source $HOME/.zshrc
+echo $MAESTRO
+
+-----------------------------------
+CURL
+Para baixar um arquivo da internet direto pelo terminal:
+curl -O https://exemplo.com/arquivo.pdf
+
+Para ver os cabeçalhos E o conteúdo ao mesmo tempo (Modo Verbose/Fofoqueiro):
+curl -v https://www.google.com
+
+Para apenas checar a resposta rápida (O que você usou):
+curl -I https://www.google.com
+
+🕹️ Prática 1: O curl descobrindo sua localização de rede
+curl http://ifconfig.me
+
+🕹️ Prática 2: O Modo Verbose (Ver o Handshake e a Camada 7 juntos)
+curl -vI https://example.com
+
+testar se um site está fora do ar, mas não quer que o curl encha sua tela com aquele texto todo do modo verbose. Você só quer ver o código do status (o 200, 301, etc).
+curl -s -o /dev/null -w "%{http_code}\n" https://www.google.com
